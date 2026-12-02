@@ -50,6 +50,17 @@ nav.addEventListener('click', e => { if (e.target.closest('button')) closeMenu()
 const sec = ['sesiones', 'mar', 'dia'];
 if (hasGsap) sec.forEach(id => ScrollTrigger.create({ trigger: '#' + id, start: 'top 55%', end: 'bottom 55%', onToggle: s => $$('.nav a').forEach(a => a.classList.toggle('on', s.isActive && a.getAttribute('href') === '#' + id)) }));
 
+/* ===== Video de fondo del hero (se pausa si el usuario pide menos movimiento o ahorra datos) ===== */
+(function heroVideo(){
+  const v = $('#heroVideo'), saver = navigator.connection && navigator.connection.saveData;
+  if (!v || reduce || saver) { v && v.remove(); return; }
+  v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+  v.addEventListener('error', () => v.remove(), true);
+  const go = () => v.play().catch(() => {}); go();
+  new IntersectionObserver(es => es[0].isIntersecting ? go() : v.pause()).observe($('.hero'));
+  document.addEventListener('visibilitychange', () => document.hidden ? v.pause() : go());
+})();
+
 /* ===== Olas animadas al pie del hero (canvas) ===== */
 (function waves(){
   const cv = $('#swell'), ctx = cv.getContext('2d'); let W, H, dpr, mx = .5, boost = 0, t = 0, run = true;

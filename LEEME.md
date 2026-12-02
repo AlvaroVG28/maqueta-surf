@@ -3,7 +3,7 @@
 Sitio estático de una sola página: abre `index.html` en el navegador. Todo está dentro del repositorio (no depende de CDN ni de internet para cargar), salvo el reporte del mar en vivo.
 
 ## Qué incluye
-- **Hero** con foto con parallax, titular que sube letra por letra, olas animadas en canvas que reaccionan al mouse y al scroll, y botón de **sonido del mar** (generado en el navegador).
+- **Hero** con **video de fondo** (18 s en bucle: surfista visto desde arriba y la costa tropical; 4.8 MB, sin sonido; hay versión `.webm` y `.mp4`), con parallax, titular que sube letra por letra, olas animadas en canvas que reaccionan al mouse y al scroll, y botón de **sonido del mar** (generado en el navegador).
 - **Sesiones** (filtros animados, tarjetas con inclinación 3D, precios de ejemplo y ventana de detalle).
 - **El mar hoy:** altura de ola, periodo, dirección (con brújula), temperatura del agua, gráfica de 24 h y **mejor ventana** del día para surfear, por playa (Guachalito, Nuquí, Cabo Corrientes). Usa la API gratuita de [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) (sin llave). Si no hay internet o la API falla, muestra **datos de ejemplo** y lo indica con una etiqueta naranja ("Datos de ejemplo"); con datos reales dice "En vivo".
 - **Un día en el club:** línea de tiempo que se dibuja al hacer scroll.
@@ -20,8 +20,9 @@ Sitio estático de una sola página: abre `index.html` en el navegador. Todo est
 ## Qué cambiar
 En `app.js`, arriba: `CFG` (nombre, **WhatsApp**), `sessions` (textos y **precios de ejemplo**) y `SPOTS` (playas y coordenadas). Colores en `:root` de `style.css`.
 
-## Imágenes
+## Imágenes y video
 Las 4 fotos de `assets/` fueron generadas con IA. El club es imaginario.
+El video del hero (`assets/hero-video.*`) son dos tomas de stock de [Freepik](https://www.freepik.com) (licencia gratuita, **requiere dar crédito**; el crédito está en el pie de página), unidas y comprimidas. Para usar tu propio video, reemplaza `hero-video.mp4` y `hero-video.webm` (recomendado 1280x720, sin audio, menos de 8 MB) y `hero-poster.jpg`. El video se pausa fuera de pantalla, y no se carga si el usuario pide reducir movimiento o activa el ahorro de datos (queda la foto).
 
 ## Importante
 - El pronóstico de oleaje es del modelo de Open-Meteo (resolución aproximada, ~5 km); **no sustituye** la lectura del mar de un guía local.
