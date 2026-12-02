@@ -1,7 +1,174 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101411"><title>Marea Brava | Surf Club del Pacífico</title><meta name="description" content="Una experiencia de surf entre la selva y el mar del Pacífico colombiano."><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="#" aria-label="Marea Brava, inicio"><svg class="mark" viewBox="0 0 68 54" aria-hidden="true"><path d="M3 38C16 37 18 10 39 7c8-1 17 1 22 8-16-6-22 8-12 14 4 3 10 3 16 2-9 13-27 18-40 8-6 7-15 9-23 8 8-2 13-7 17-14-6 5-11 6-16 5Z" fill="currentColor"/><path d="M26 32c7-13 11-16 17-18-9 8-10 17 0 22-6 0-11-2-14-6Z" fill="#111511"/></svg><span>MAREA BRAVA<small>SURF CLUB</small></span></a><nav><a href="#sesiones">Sesiones</a><button data-page="club">El club</button><button data-page="diario">Bitácora</button></nav><button class="book" data-plan>Planea tu sesión <span>☀</span></button></header>
-<main><section class="hero"><div class="hero-photo"></div><div class="shade"></div><div class="hero-content"><div class="location"><i></i> NUQUÍ, COLOMBIA</div><h1>SAL, SOL<br>Y <em>SURF.</em></h1><p>Un club de surf entre la selva y el mar.<br>Vive el Pacífico colombiano a tu ritmo.</p><a class="primary" href="#sesiones"><svg viewBox="0 0 24 24"><path d="M2 11q4-5 8-1t8 0q2-2 4-1M2 16q4-5 8-1t8 0q2-2 4-1"/></svg> Explorar sesiones</a></div><div class="hero-foot"><span class="cross">⌖</span> 05°42′ N &nbsp; 77°16′ O</div><button class="sound" id="sound" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span><span>Sonido del mar</span></button></section>
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101411">
+<title>Marea Brava | Surf Club del Pacífico</title>
+<meta name="description" content="Un club de surf entre la selva y el mar en Nuquí, Colombia. Mira el estado del mar, elige tu sesión y reserva por WhatsApp.">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+  <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
+  <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0" /></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m4.93 4.93 4.24 4.24" />
+  <path d="m14.83 9.17 4.24-4.24" />
+  <path d="m14.83 14.83 4.24 4.24" />
+  <path d="m9.17 14.83-4.24 4.24" />
+  <circle cx="12" cy="12" r="4" /></symbol><symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 3v6" />
+  <path d="M16 17a4 4 0 00-8 0" />
+  <path d="m19.07 9.93-1.41 1.41" />
+  <path d="M2 17h2" />
+  <path d="M20 17h2" />
+  <path d="M22 21H2" />
+  <path d="m4.93 9.93 1.41 1.41" />
+  <path d="m9 6 3-3 3 3" /></symbol><symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" />
+  <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol><symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+  <path d="M8 10h8" />
+  <path d="M8 18h8" />
+  <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" />
+  <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 6v16" />
+  <path d="m19 13 2-1a9 9 0 0 1-18 0l2 1" />
+  <path d="M9 11h6" />
+  <circle cx="12" cy="4" r="2" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" />
+  <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" />
+  <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" />
+  <path d="m16.5 14.5 5-5" />
+  <path d="m16.5 9.5 5 5" /></symbol><symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3" />
+  <path d="M20.5 21 10 3" />
+  <path d="M15.5 21 12 15l-3.5 6" />
+  <path d="M2 21h20" /></symbol><symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6" />
+  <path d="M18 12v.5" />
+  <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" />
+  <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" />
+  <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" />
+  <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></symbol></defs></svg>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="hd" id="top">
+  <a class="brand" href="#top" aria-label="Marea Brava, inicio"><svg class="mark" viewBox="0 0 68 54" aria-hidden="true"><path d="M3 38C16 37 18 10 39 7c8-1 17 1 22 8-16-6-22 8-12 14 4 3 10 3 16 2-9 13-27 18-40 8-6 7-15 9-23 8 8-2 13-7 17-14-6 5-11 6-16 5Z" fill="currentColor"/><path d="M26 32c7-13 11-16 17-18-9 8-10 17 0 22-6 0-11-2-14-6Z" fill="#111511"/></svg><span>MAREA BRAVA<small>SURF CLUB</small></span></a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#sesiones">Sesiones</a><a href="#mar">El mar hoy</a><a href="#dia">Un día en el club</a>
+    <button data-page="club">El club</button><button data-page="diario">Bitácora</button>
+  </nav>
+  <button class="book" data-plan>Reservar <svg class="icon" aria-hidden="true"><use href="#i-calendar-days"/></svg></button>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-photo" id="heroPhoto"></div><div class="shade"></div>
+  <div class="hero-content">
+    <div class="location"><i></i> NUQUÍ, CHOCÓ · COLOMBIA</div>
+    <h1 id="h1" aria-label="Sal, sol y surf.">SAL, SOL<br>Y <em>SURF.</em></h1>
+    <p class="lead">Un club de surf entre la selva y el mar.<br>Vive el Pacífico colombiano a tu ritmo.</p>
+    <div class="cta"><a class="primary" href="#sesiones"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg> Explorar sesiones</a><a class="ghost" href="#mar"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg> Ver el mar hoy</a></div>
+  </div>
+  <div class="hero-foot"><span class="cross">⌖</span> 05°42′ N &nbsp; 77°16′ O</div>
+  <button class="sound" id="sound" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span><span>Sonido del mar</span></button>
+  <canvas class="swell" id="swell" aria-hidden="true"></canvas>
+</section>
 <div class="ribbon" aria-hidden="true"><div id="ticker"></div></div>
-<section class="sessions" id="sesiones"><div class="kicker"><i></i> SESIONES DE SURF</div><div class="section-top"><h2>BUSCA TU OLA<span>.</span></h2><div class="filters" aria-label="Filtrar sesiones"><button aria-pressed="true" data-filter="Todas">Todas</button><button aria-pressed="false" data-filter="Iniciación">Iniciación</button><button aria-pressed="false" data-filter="Intermedio">Intermedio</button><button aria-pressed="false" data-filter="Aventura">Aventura</button></div></div><div id="cards"></div></section></main>
-<footer><strong>MAREA BRAVA</strong><span>Surf Club · Pacífico colombiano</span><button data-page="club">Conoce el club</button><button data-page="diario">Bitácora</button></footer>
-<dialog id="detail"><button class="close" aria-label="Cerrar">×</button><div id="dialog-content"></div></dialog><script src="app.js"></script></body></html>
+
+<section class="sessions" id="sesiones">
+  <div class="kicker"><i></i> SESIONES DE SURF</div>
+  <div class="section-top"><h2 data-split>BUSCA TU OLA<span>.</span></h2>
+    <div class="filters" role="group" aria-label="Filtrar sesiones"><button aria-pressed="true" data-filter="Todas">Todas</button><button aria-pressed="false" data-filter="Iniciación">Iniciación</button><button aria-pressed="false" data-filter="Intermedio">Intermedio</button><button aria-pressed="false" data-filter="Aventura">Aventura</button></div></div>
+  <div id="cards"></div>
+</section>
+
+<section class="sea" id="mar">
+  <div class="sea-in">
+    <div class="kicker"><i></i> EL MAR HOY</div>
+    <div class="section-top"><h2 data-split>¿CÓMO ESTÁ LA OLA<span>?</span></h2>
+      <div class="filters" role="group" aria-label="Elegir playa" id="spots"></div></div>
+    <div class="sea-grid">
+      <div class="sea-card main">
+        <div class="badge" id="seaBadge"><i></i><span>Cargando…</span></div>
+        <div class="bigno"><b id="hNow">–</b><span>m</span></div>
+        <p class="lab">ALTURA DE OLA AHORA</p>
+        <p class="verdict" id="verdict">Consultando el mar…</p>
+        <svg class="chart" id="chart" viewBox="0 0 640 200" role="img" aria-label="Altura de ola en las próximas 24 horas"></svg>
+        <p class="note" id="seaNote"></p>
+      </div>
+      <div class="sea-side">
+        <div class="stat"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><p class="lab">PERIODO</p><b id="pNow">–</b></div></div>
+        <div class="stat"><svg class="icon compass" aria-hidden="true" id="compass"><use href="#i-navigation"/></svg><div><p class="lab">OLAS DEL</p><b id="dNow">–</b></div></div>
+        <div class="stat"><svg class="icon" aria-hidden="true"><use href="#i-thermometer"/></svg><div><p class="lab">AGUA</p><b id="tNow">–</b></div></div>
+        <div class="stat win"><svg class="icon" aria-hidden="true"><use href="#i-sunrise"/></svg><div><p class="lab">MEJOR VENTANA</p><b id="wNow">–</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="day" id="dia">
+  <div class="kicker"><i></i> UN DÍA EN EL CLUB</div>
+  <h2 data-split>ASÍ SE VIVE<span>.</span></h2>
+  <ol class="steps" id="steps">
+    <li><span class="t">06:30</span><svg class="icon big" aria-hidden="true"><use href="#i-compass"/></svg><div><h3>Leemos el mar</h3><p>Antes de tocar el agua, el guía te enseña a mirar dónde rompen las series y qué hace la corriente.</p></div></li>
+    <li><span class="t">07:00</span><svg class="icon big" aria-hidden="true"><use href="#i-sparkles"/></svg><div><h3>Calentamos en la arena</h3><p>Movilidad, postura y ensayo de la levantada, todo en seco y sin afán.</p></div></li>
+    <li><span class="t">07:30</span><svg class="icon big" aria-hidden="true"><use href="#i-waves"/></svg><div><h3>Al agua</h3><p>Entras con tu guía, con tabla a tu medida y espacio para equivocarte.</p></div></li>
+    <li><span class="t">10:00</span><svg class="icon big" aria-hidden="true"><use href="#i-leaf"/></svg><div><h3>Fruta y pausa</h3><p>Fruta fresca de la zona, sombra y charla sobre lo que salió bien.</p></div></li>
+    <li><span class="t">10:30</span><svg class="icon big" aria-hidden="true"><use href="#i-camera"/></svg><div><h3>Revisión</h3><p>Miramos lo aprendido y decides qué ola quieres buscar mañana.</p></div></li>
+  </ol>
+  <p class="note center">Horario de ejemplo. Cambia según la marea y el clima.</p>
+</section>
+
+<section class="hgal" id="galeria" aria-label="Galería">
+  <div class="hgal-track" id="hgalTrack">
+    <div class="hgal-title"><div class="kicker"><i></i> GALERÍA</div><h2>SELVA<br>Y MAR<span>.</span></h2><p class="hand">desliza →</p></div>
+    <figure><img src="assets/inicio.webp" alt="Surfistas con sus tablas al atardecer" loading="lazy"><figcaption>La orilla, antes de entrar</figcaption></figure>
+    <figure><img src="assets/ola.webp" alt="Surfista sobre la pared de una ola" loading="lazy"><figcaption>La pared</figcaption></figure>
+    <figure><img src="assets/costa.webp" alt="Costa selvática del Pacífico" loading="lazy"><figcaption>La costa, vista desde arriba</figcaption></figure>
+    <figure class="wide"><img src="assets/hero.webp" alt="Surfista dentro de un tubo" loading="lazy"><figcaption>Cuando todo se alinea</figcaption></figure>
+  </div>
+</section>
+
+<section class="finale" id="reservar">
+  <p class="hand">te esperamos</p>
+  <h2 class="big" data-split>TU PRÓXIMA OLA<span>.</span></h2>
+  <p>Elige tu sesión y escríbenos por WhatsApp. Te confirmamos según el mar.</p>
+  <button class="primary" data-plan><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> Reservar mi sesión</button>
+</section>
+</main>
+
+<footer><strong>MAREA BRAVA</strong><span>Surf Club · Pacífico colombiano · Club imaginario de ejemplo</span><button data-page="club">Conoce el club</button><button data-page="diario">Bitácora</button><button class="up" id="toTop" aria-label="Volver arriba"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></footer>
+<dialog id="detail" aria-label="Detalle"><button class="close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><div id="dialog-content"></div></dialog>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="app.js"></script>
+</body></html>
